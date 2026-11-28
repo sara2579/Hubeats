@@ -6,12 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.activityViewModels
 import com.hubeats.app.data.entity.Order
 import com.hubeats.app.data.entity.OrderStatus
 import com.hubeats.app.databinding.FragmentEmployeeOrderDetailBinding
 import com.hubeats.app.viewmodel.EmployeeOrdersViewModel
+import com.hubeats.app.viewmodel.ViewModelFactory
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -21,9 +21,8 @@ class EmployeeOrderDetailFragment : Fragment() {
     private var _binding: FragmentEmployeeOrderDetailBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: EmployeeOrdersViewModel by viewModels {
-        ViewModelProvider.AndroidViewModelFactory
-            .getInstance(requireActivity().application)
+    private val viewModel: EmployeeOrdersViewModel by activityViewModels {
+        ViewModelFactory(requireActivity().application)
     }
 
     private var currentOrder: Order? = null

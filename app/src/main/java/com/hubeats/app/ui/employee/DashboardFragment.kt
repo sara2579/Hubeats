@@ -5,19 +5,18 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.hubeats.app.data.entity.OrderStatus
 import com.hubeats.app.databinding.FragmentDashboardBinding
 import com.hubeats.app.viewmodel.EmployeeOrdersViewModel
+import com.hubeats.app.viewmodel.ViewModelFactory
 
 class DashboardFragment : Fragment() {
 
-    private val viewModel: EmployeeOrdersViewModel by viewModels {
-        ViewModelProvider.AndroidViewModelFactory
-            .getInstance(requireActivity().application)
+    private val viewModel: EmployeeOrdersViewModel by activityViewModels {
+        ViewModelFactory(requireActivity().application)
     }
 
     private var _binding: FragmentDashboardBinding? = null

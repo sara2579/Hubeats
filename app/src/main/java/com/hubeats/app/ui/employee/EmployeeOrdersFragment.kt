@@ -6,21 +6,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hubeats.app.databinding.FragmentEmployeeOrdersBinding
 import com.hubeats.app.viewmodel.EmployeeOrdersViewModel
+import com.hubeats.app.viewmodel.ViewModelFactory
 
 class EmployeeOrdersFragment : Fragment() {
 
     private var _binding: FragmentEmployeeOrdersBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: EmployeeOrdersViewModel by viewModels {
-        ViewModelProvider.AndroidViewModelFactory
-            .getInstance(requireActivity().application)
+    private val viewModel: EmployeeOrdersViewModel by activityViewModels {
+        ViewModelFactory(requireActivity().application)
     }
 
     override fun onCreateView(

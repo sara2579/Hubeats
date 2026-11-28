@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp")
+    id("androidx.navigation.safeargs.kotlin") // Use .kotlin for Kotlin projects
 }
 
 android {
@@ -30,6 +31,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        viewBinding=true
+        dataBinding=true
+    }
+
 }
 
 dependencies {

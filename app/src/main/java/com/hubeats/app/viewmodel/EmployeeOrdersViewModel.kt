@@ -5,6 +5,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hubeats.app.data.database.AppDatabase
 import com.hubeats.app.data.entity.Order
@@ -15,16 +16,10 @@ import com.hubeats.app.util.SessionManager
 import kotlinx.coroutines.launch
 
 class EmployeeOrdersViewModel(
-    application: Application
-) : AndroidViewModel(application) {
+    private val repository: HubEatsRepository,
+    private val restaurantId: Int?
+) : ViewModel() {
 
-    private val sessionManager = SessionManager(application)
-
-    // Restaurant belonging to the currently saved employee session
-    val restaurantId: Int? = sessionManager.getRestaurantId()
-
-    private val database = AppDatabase.getDatabase(application)
-    private val repository = HubEatsRepository(database)
 
     // All orders for this employee's restaurant
     val ordersLive: LiveData<List<Order>> =

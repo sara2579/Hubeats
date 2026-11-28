@@ -27,13 +27,13 @@
             app:title="Hubeats" />
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/fragment_Container"
+            android:id="@+id/nav_host_fragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:name="androidx.navigation.fragment.NavHostFragment"
             app:defaultNavHost="true"
             app:navGraph="@navigation/nav_employee"
-            tools:layout="@layout/fragment_dashboard" />
+            tools:layout="@layout/fragment_employee_order_detail" />
 
     </LinearLayout>
 

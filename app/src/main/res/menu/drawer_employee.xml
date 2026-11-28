@@ -2,24 +2,24 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/Dashboard"
-        android:title="@string/dashboard" />
+        android:title="Dashboard" />
 
     <item
-        android:id="@+id/Orders"
-        android:title="@string/orders" />
+        android:id="@+id/employee_orders"
+        android:title="Orders" />
 
     <item
         android:id="@+id/Manage_Menu"
-        android:title="@string/manage_menu" />
+        android:title="Manage Menu" />
     <item
         android:id="@+id/Dark_Mode"
-        android:title="@string/dark_mode" />
+        android:title="Dark Mode" />
 
     <item
         android:id="@+id/About"
-        android:title="@string/about" />
+        android:title="About" />
 
     <item
         android:id="@+id/Logout"
-        android:title="@string/logout" />
+        android:title="Logout" />
 </menu>

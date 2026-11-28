@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel                              // the base cla
 import androidx.lifecycle.ViewModelProvider                      // Android's "ViewModel maker" interface
 import com.hubeats.app.data.database.AppDatabase                 // Sarah's database
 import com.hubeats.app.data.repository.HubEatsRepository         // Sarah's repository (the only door to the data)
+import com.hubeats.app.util.SessionManager
 
 /**
  * Builds every ViewModel and gives it the repository.
@@ -23,6 +24,7 @@ class ViewModelFactory(context: Context) : ViewModelProvider.Factory {
     private val repository =
         HubEatsRepository(AppDatabase.getDatabase(context.applicationContext))
 
+    private val sessionManager = SessionManager(context.applicationContext)
     // Android calls create() when a screen asks for a ViewModel.
     // modelClass = WHICH ViewModel the screen wants.
     // "when" checks each case top to bottom and builds the matching one.
@@ -35,6 +37,8 @@ class ViewModelFactory(context: Context) : ViewModelProvider.Factory {
 
         // SALAM: add LoginViewModel and ManageMenuViewModel here
         // AMIRA: add EmployeeOrdersViewModel here
+        modelClass.isAssignableFrom(EmployeeOrdersViewModel::class.java) ->
+            EmployeeOrdersViewModel(repository, sessionManager.getRestaurantId()) as T
 
         // GAMAR: My Orders + Order Detail
         // "If the screen asked for StudentOrdersViewModel, build one and give it the repository."
