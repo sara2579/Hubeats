@@ -4,6 +4,10 @@
         <!-- Customize your light theme here. -->
         <item name="colorPrimary">@color/light_primary</item>
         <item name="colorSecondary">@color/light_secondary</item>
+
+        <!-- Added: Zuni's light background (instead of Material's default purple tint) -->
+        <item name="android:colorBackground">@color/hubeats_light_background</item>
+        <item name="colorSurface">@color/hubeats_light_surface</item>
     </style>
 
     <style name="Theme.HubEats" parent="Base.Theme.HubEats" />

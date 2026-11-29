@@ -23,11 +23,10 @@
             </intent-filter>
         </activity>
 
-        <!-- GAMAR: student frame. exported="true" ONLY so we can launch it
-     directly while testing. Change to "false" before the final submission. -->
+        <!-- GAMAR: student frame. Opened only by the login, so not exported. -->
         <activity
             android:name=".ui.student.StudentActivity"
-            android:exported="true" />
+            android:exported="false" />
 
         <activity
             android:name=".ui.employee.EmployeeActivity"

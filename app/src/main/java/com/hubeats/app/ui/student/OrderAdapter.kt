@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.hubeats.app.R
 import com.hubeats.app.data.entity.Order
+import com.hubeats.app.data.entity.OrderStatus   // the 4 status names (Placed, In Progress, Ready, Picked Up)
+import com.hubeats.app.util.StatusColors          // the shared status colours (same on the employee side)
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -93,6 +95,21 @@ class OrderAdapter : RecyclerView.Adapter<OrderAdapter.OrderViewHolder>() {
 
         // The status ("Placed", "In Progress"...) goes in the chip
         holder.chipStatus.text = order.status
+
+        // Chip background colour by status: blue Placed, orange In Progress, green Ready, grey Picked Up.
+        // StatusColors picks the colour, so the employee side shows exactly the same ones.
+        // (White text and no outline are set once in item_order.xml, because they're the same for every chip.)
+        holder.chipStatus.setChipBackgroundColorResource(StatusColors.forStatus(order.status))
+
+        // Picked-up orders are finished, so fade the whole card (looks grey).
+        // Active orders stay at full strength.
+        // We must set BOTH cases: cards are reused while scrolling, so a card that
+        // was faded for an old order would stay faded for the next one otherwise.
+        if (order.status == OrderStatus.PICKED_UP) {
+            holder.itemView.alpha = 0.5f   // half see-through = looks finished
+        } else {
+            holder.itemView.alpha = 1f     // fully solid = active
+        }
 
         // Join 3 pieces of text with +: restaurant + " · " + time -> "Hardee's · 27 Nov, 11:05 AM"
         holder.textRestaurantTime.text =

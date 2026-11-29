@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!-- One order in the My Orders list (GAMAR) -->
-<!-- MaterialCardView = a rounded card.
-clickable so it reacts to a tap. -->
-
+<!-- MaterialCardView = a rounded Material 3 card. clickable so it reacts to a tap. -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -35,12 +33,15 @@ clickable so it reacts to a tap. -->
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 tools:text="Order #4" />
 
-            <!-- A Chip is the small rounded label. Not clickable: it only shows the status. -->
+            <!-- A Chip is the small rounded label. Not clickable: it only shows the status.
+                 textColor white = same text on every chip; chipStrokeWidth 0dp = no outline.
+                 The background colour is set in OrderAdapter, by status. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:clickable="false"
+                android:textColor="@android:color/white"
                 tools:text="In Progress" />
         </LinearLayout>
 

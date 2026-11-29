@@ -3,7 +3,6 @@ package com.hubeats.app.ui.student
 // Android basics (built into every phone)
 import android.content.Intent                 // a "message" to open another screen (used in logOut)
 import android.os.Bundle                      // saved data passed into onCreate
-import android.widget.Toast                   // small pop-up message (used in openAbout; delete in Stage 6)
 
 // AppCompat (makes newer features work on older phones)
 import androidx.appcompat.app.AppCompatActivity  // the base class every activity builds on
@@ -28,16 +27,9 @@ import com.google.android.material.navigation.NavigationView      // the panel i
 // Our own project
 import com.hubeats.app.R                      // auto-generated list of every id, layout and string in res
 import com.hubeats.app.ui.auth.LoginActivity  // login screen (opened on log out)
+import com.hubeats.app.ui.about.AboutActivity // Salam's About screen (opened from the drawer)
+import com.hubeats.app.util.SessionManager    // Salam's: knows who is logged in (cleared on log out)
 import com.hubeats.app.util.ThemeHelper       // Zuni's: saves and applies the dark mode choice
-
-//temporarily for the temporray psarts added os login works while salam finishes her login
-import androidx.lifecycle.lifecycleScope
-import com.hubeats.app.data.database.AppDatabase
-import com.hubeats.app.data.repository.HubEatsRepository
-import com.hubeats.app.util.SessionManager
-import kotlinx.coroutines.launch
-
-import com.hubeats.app.ui.about.AboutActivity
 
 // The frame around all student screens: toolbar + drawer + navigation. (GAMAR)
 class StudentActivity : AppCompatActivity() {
@@ -106,20 +98,6 @@ class StudentActivity : AppCompatActivity() {
             // There's no return word here. so we keep our last line as true as in we handled the tap
             // so that  answer is sent back to Android.
         }
-
-
-        // TEMPORARY (until Salam's login works): fill the database with sample data
-        // and pretend "student1" is logged in. DELETE this block when login is done.
-        lifecycleScope.launch {   // runs in the background (coroutine), so the screen doesn't freeze
-            val repository = HubEatsRepository(AppDatabase.getDatabase(applicationContext))
-            repository.addSampleDataIfEmpty()                 // adds restaurants, menus, accounts (only the first time)
-            val user = repository.login("student1", "1234")   // find the test student
-            if (user != null) {
-                SessionManager(this@StudentActivity)
-                    .saveUser(user.id, user.fullName, user.role, user.restaurantId)  // save as "logged in"
-            }
-        }
-
     }
 
     // Called when the ☰ or ← in the toolbar is tapped
@@ -140,13 +118,14 @@ class StudentActivity : AppCompatActivity() {
         ThemeHelper.toggle(this)
     }
 
-    // Opens the About screen
+    // Opens the About screen (Salam's AboutActivity: what HubEats is and who it's for)
     private fun openAbout() {
         startActivity(Intent(this, AboutActivity::class.java))
     }
 
     // Goes back to the login screen
     private fun logOut() {
+        // Forget who was logged in (Salam's SessionManager), so the next person starts fresh
         SessionManager(this).logout()
 
         val intent = Intent(this, LoginActivity::class.java)
