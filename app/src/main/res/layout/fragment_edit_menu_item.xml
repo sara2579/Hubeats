@@ -27,36 +27,47 @@
             android:textStyle="bold"
             android:textColor="?attr/colorOnSurface" />
 
-        <EditText
-            android:id="@+id/editMenuItemName"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutMenuItemName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter item name"
-            android:inputType="textCapWords"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="20dp" />
+            android:hint="Item name">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editMenuItemName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Price (AED)"
             android:textStyle="bold"
+            android:layout_marginTop="8dp"
             android:textColor="?attr/colorOnSurface" />
 
-        <EditText
-            android:id="@+id/editMenuItemPrice"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutMenuItemPrice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter price"
-            android:inputType="numberDecimal"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="28dp" />
+            android:hint="Price (AED)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editMenuItemPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <Button
             android:id="@+id/btnSaveMenuItem"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Save Item" />
+            android:text="Save Item"
+            android:layout_marginTop="15dp"/>
 
         <Button
             android:id="@+id/btnCancelMenuItem"

@@ -37,7 +37,6 @@ import com.hubeats.app.data.repository.HubEatsRepository
 import com.hubeats.app.util.SessionManager
 import kotlinx.coroutines.launch
 
-import com.hubeats.app.util.SessionManager
 import com.hubeats.app.ui.about.AboutActivity
 
 // The frame around all student screens: toolbar + drawer + navigation. (GAMAR)

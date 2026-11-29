@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_employee"
+    app:startDestination="@id/fragment_dashboard">
+
+    <fragment
+        android:id="@+id/fragment_dashboard"
+        android:name="com.hubeats.app.ui.employee.DashboardFragment"
+        tools:layout="@layout/fragment_dashboard">
+
+        <action
+            android:id="@+id/action_fragment_dashboard_to_employee_orders"
+            app:destination="@id/employee_orders" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/employee_orders"
+        android:name="com.hubeats.app.ui.employee.EmployeeOrdersFragment"
+        tools:layout="@layout/fragment_employee_orders">
+
+        <argument
+            android:name="status"
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_employee_orders_to_employee_order_detail"
+            app:destination="@id/employee_order_detail" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/employee_order_detail"
+        android:name="com.hubeats.app.ui.employee.EmployeeOrderDetailFragment"
+        tools:layout="@layout/fragment_employee_order_detail">
+
+        <argument
+            android:name="orderId"
+            app:argType="integer" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/manage_menu"
+        android:name="com.hubeats.app.ui.employee.ManageMenuFragment"
+        tools:layout="@layout/fragment_manage_menu">
+
+        <action
+            android:id="@+id/action_manage_menu_to_edit_menu_item"
+            app:destination="@+id/edit_menu_item" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/edit_menu_item"
+        android:name="com.hubeats.app.ui.employee.EditMenuItemFragment"
+        tools:layout="@layout/fragment_edit_menu_item">
+
+        <argument
+            android:name="menuItemId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+
+</navigation>

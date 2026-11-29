@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel                              // the base cla
 import androidx.lifecycle.ViewModelProvider                      // Android's "ViewModel maker" interface
 import com.hubeats.app.data.database.AppDatabase                 // Sarah's database
 import com.hubeats.app.data.repository.HubEatsRepository         // Sarah's repository (the only door to the data)
+import com.hubeats.app.util.SessionManager
+import com.hubeats.app.viewmodel.LoginViewModel
+
 
 /**
  * Builds every ViewModel and gives it the repository.
@@ -23,18 +26,29 @@ class ViewModelFactory(context: Context) : ViewModelProvider.Factory {
     private val repository =
         HubEatsRepository(AppDatabase.getDatabase(context.applicationContext))
 
+    private val sessionManager = SessionManager(context.applicationContext)
+
     // Android calls create() when a screen asks for a ViewModel.
     // modelClass = WHICH ViewModel the screen wants.
     // "when" checks each case top to bottom and builds the matching one.
     @Suppress("UNCHECKED_CAST")   // hides a warning about "as T"; safe because we just checked the class
     override fun <T : ViewModel> create(modelClass: Class<T>): T = when {
 
+        modelClass.isAssignableFrom(LoginViewModel::class.java) ->
+            LoginViewModel(repository) as T
+
         // Zuni: restaurant list + menu
         modelClass.isAssignableFrom(RestaurantViewModel::class.java) ->
             RestaurantViewModel(repository) as T
 
-        // SALAM: add LoginViewModel and ManageMenuViewModel here
-        // AMIRA: add EmployeeOrdersViewModel here
+        modelClass.isAssignableFrom(LoginViewModel::class.java) ->
+            LoginViewModel(repository) as T
+
+        modelClass.isAssignableFrom(EmployeeOrdersViewModel::class.java) ->
+            EmployeeOrdersViewModel(repository, sessionManager.getRestaurantId()) as T
+
+        modelClass.isAssignableFrom(ManageMenuViewModel::class.java) ->
+            ManageMenuViewModel(repository) as T
 
         // GAMAR: My Orders + Order Detail
         // "If the screen asked for StudentOrdersViewModel, build one and give it the repository."

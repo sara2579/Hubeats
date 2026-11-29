@@ -8,11 +8,14 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.hubeats.app.R
 import com.hubeats.app.data.entity.MenuItem
 import com.hubeats.app.util.SessionManager
 import com.hubeats.app.viewmodel.ManageMenuViewModel
 import com.hubeats.app.viewmodel.ViewModelFactory
+import com.google.android.material.textfield.TextInputLayout
+import com.hubeats.app.util.Validator
 
 class EditMenuItemFragment :
     Fragment(R.layout.fragment_edit_menu_item) {
@@ -20,6 +23,10 @@ class EditMenuItemFragment :
     private lateinit var viewModel: ManageMenuViewModel
     private lateinit var editName: EditText
     private lateinit var editPrice: EditText
+
+    private lateinit var layoutName: TextInputLayout
+    private lateinit var layoutPrice: TextInputLayout
+
     private lateinit var textTitle: TextView
     private lateinit var textError: TextView
     private lateinit var btnSave: Button
@@ -36,6 +43,10 @@ class EditMenuItemFragment :
 
         editName = view.findViewById(R.id.editMenuItemName)
         editPrice = view.findViewById(R.id.editMenuItemPrice)
+
+        layoutName = view.findViewById(R.id.layoutMenuItemName)
+        layoutPrice = view.findViewById(R.id.layoutMenuItemPrice)
+
         textTitle = view.findViewById(R.id.textEditMenuTitle)
         textError = view.findViewById(R.id.textMenuItemError)
         btnSave = view.findViewById(R.id.btnSaveMenuItem)
@@ -82,7 +93,7 @@ class EditMenuItemFragment :
                     ).show()
 
                     viewModel.resetSaveResult()
-                    parentFragmentManager.popBackStack()
+                    findNavController().popBackStack()
                 }
 
                 false -> showError("Unable to save the menu item. Please try again.")
@@ -95,40 +106,39 @@ class EditMenuItemFragment :
         }
 
         btnCancel.setOnClickListener {
-            parentFragmentManager.popBackStack()
+            findNavController().popBackStack()
         }
     }
 
     private fun saveItem() {
+
+        val validName = Validator.requireText(
+            layoutName,
+            "Please enter an item name."
+        )
+
+        val validPrice = Validator.requirePrice(
+            layoutPrice,
+            "Please enter a valid price greater than zero."
+        )
+
+        if (!validName || !validPrice) return
+
         val name = editName.text.toString().trim()
-        val priceText = editPrice.text.toString().trim()
-        val price = priceText.toDoubleOrNull()
+        val price = editPrice.text.toString().trim()
+            .replace(',', '.').toDouble()
 
-        when {
-            name.isEmpty() -> {
-                showError("Please enter an item name.")
-            }
+        val item = MenuItem(
+            id = if (menuItemId == -1) 0 else menuItemId,
+            restaurantId = restaurantId,
+            name = name,
+            price = price
+        )
 
-            price == null || price <= 0.0 -> {
-                showError("Please enter a valid price greater than zero.")
-            }
-
-            else -> {
-                textError.visibility = View.GONE
-
-                val item = MenuItem(
-                    id = if (menuItemId == -1) 0 else menuItemId,
-                    restaurantId = restaurantId,
-                    name = name,
-                    price = price
-                )
-
-                viewModel.saveMenuItem(
-                    item,
-                    isNew = menuItemId == -1
-                )
-            }
-        }
+        viewModel.saveMenuItem(
+            item,
+            isNew = menuItemId == -1
+        )
     }
 
     private fun showError(message: String) {

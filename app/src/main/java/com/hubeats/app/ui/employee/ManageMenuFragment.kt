@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.appcompat.app.AlertDialog
+import androidx.navigation.fragment.findNavController
 import com.hubeats.app.R
 import com.hubeats.app.util.SessionManager
 import com.hubeats.app.viewmodel.ManageMenuViewModel
@@ -100,10 +101,8 @@ class ManageMenuFragment : Fragment(R.layout.fragment_manage_menu) {
             putInt("menuItemId", menuItemId)
         }
 
-        // The edit destination will be connected through
-        // the employee navigation graph.
-        parentFragmentManager.setFragmentResult(
-            "openEditMenuItem",
+        findNavController().navigate(
+            R.id.action_manage_menu_to_edit_menu_item,
             bundle
         )
     }

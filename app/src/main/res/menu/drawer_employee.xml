@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/Dashboard"
+        android:title="Dashboard" />
+
+    <item
+        android:id="@+id/employee_orders"
+        android:title="Orders" />
+
+    <item
+        android:id="@+id/manage_menu"
+        android:title="Manage Menu" />
+    <item
+        android:id="@+id/Dark_Mode"
+        android:title="Dark Mode" />
+
+    <item
+        android:id="@+id/About"
+        android:title="About" />
+
+    <item
+        android:id="@+id/Logout"
+        android:title="Logout" />
+</menu>
