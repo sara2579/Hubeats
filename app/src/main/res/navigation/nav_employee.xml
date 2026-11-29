@@ -20,9 +20,14 @@
         android:name="com.hubeats.app.ui.employee.EmployeeOrdersFragment"
         tools:layout="@layout/fragment_employee_orders">
 
+        <!-- Status is optional
+        so the drawer "Orders" doesn't crash
+        (no status = show all orders) -->
         <argument
             android:name="status"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
 
         <action
             android:id="@+id/action_employee_orders_to_employee_order_detail"

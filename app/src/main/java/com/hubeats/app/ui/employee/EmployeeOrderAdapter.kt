@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import com.hubeats.app.data.entity.Order
 import com.hubeats.app.databinding.ItemEmployeeOrderBinding
+import com.hubeats.app.util.StatusColors   // ADDED: shared status colours (same as student side)
 
 class EmployeeOrderAdapter(
     private val onOrderClick: (Order) -> Unit
@@ -47,6 +48,9 @@ class EmployeeOrderAdapter(
             binding.itemsSummary.text = order.itemsSummary.trim()
             binding.orderTotal.text = order.total.toString().trim()
             binding.orderStatus.text = order.status.trim()
+
+            // ADDED: badge background by status (blue / orange / green / grey), same colours as the student chips
+            binding.orderStatus.setBackgroundResource(StatusColors.forStatus(order.status.trim()))
 
             binding.root.setOnClickListener { onOrderClick(order) }
         }

@@ -5,7 +5,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F6F7FB"
     android:padding="20dp"
     tools:context=".ui.employee.DashboardFragment">
 
@@ -14,7 +13,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Orders Dashboard"
-        android:textColor="#20243A"
         android:textSize="26sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
@@ -39,7 +37,6 @@
             android:layout_height="0dp"
             android:layout_marginEnd="8dp"
             android:layout_marginBottom="8dp"
-            app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="18dp"
             app:cardElevation="3dp"
             app:layout_constraintWidth_percent="0.5"
@@ -57,7 +54,7 @@
                 <View
                     android:layout_width="5dp"
                     android:layout_height="42dp"
-                    android:background="#F2A93B"
+                    android:background="@color/status_placed"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
 
@@ -67,7 +64,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="Placed"
-                    android:textColor="#777D90"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toTopOf="parent"
@@ -81,7 +77,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:text="-1"
-                    android:textColor="#20243A"
                     android:textSize="36sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toBottomOf="@id/placed_text"
@@ -97,7 +92,6 @@
             android:layout_height="0dp"
             android:layout_marginStart="8dp"
             android:layout_marginBottom="8dp"
-            app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="18dp"
             app:cardElevation="3dp"
             app:layout_constraintWidth_percent="0.5"
@@ -115,7 +109,7 @@
                 <View
                     android:layout_width="5dp"
                     android:layout_height="42dp"
-                    android:background="#F2A93B"
+                    android:background="@color/status_in_progress"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
 
@@ -125,7 +119,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="In Progress"
-                    android:textColor="#777D90"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toTopOf="parent"
@@ -138,7 +131,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:text="-1"
-                    android:textColor="#20243A"
                     android:textSize="36sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toBottomOf="@id/in_progress_text"
@@ -154,7 +146,6 @@
             android:layout_height="0dp"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="8dp"
-            app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="18dp"
             app:cardElevation="3dp"
             app:layout_constraintWidth_percent="0.5"
@@ -172,7 +163,7 @@
                 <View
                     android:layout_width="5dp"
                     android:layout_height="42dp"
-                    android:background="#F2A93B"
+                    android:background="@color/status_ready"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
 
@@ -182,7 +173,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="Ready"
-                    android:textColor="#777D90"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toTopOf="parent"
@@ -195,7 +185,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:text="-1"
-                    android:textColor="#20243A"
                     android:textSize="36sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toBottomOf="@id/ready_text"
@@ -211,7 +200,6 @@
             android:layout_height="0dp"
             android:layout_marginTop="8dp"
             android:layout_marginStart="8dp"
-            app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="18dp"
             app:cardElevation="3dp"
             app:layout_constraintWidth_percent="0.5"
@@ -229,7 +217,7 @@
                 <View
                     android:layout_width="5dp"
                     android:layout_height="42dp"
-                    android:background="#F2A93B"
+                    android:background="@color/status_picked_up"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
 
@@ -238,8 +226,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:text="Picked_Up"
-                    android:textColor="#777D90"
+                    android:text="Picked Up"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toTopOf="parent"
@@ -252,7 +239,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:text="-1"
-                    android:textColor="#20243A"
                     android:textSize="36sp"
                     android:textStyle="bold"
                     app:layout_constraintTop_toBottomOf="@id/picked_up_text"

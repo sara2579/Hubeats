@@ -1,4 +1,3 @@
-
 package com.hubeats.app.ui.employee
 
 import android.os.Bundle
@@ -57,7 +56,10 @@ class EmployeeOrdersFragment : Fragment() {
         viewModel.ordersLive.observe(viewLifecycleOwner) { orders ->
 
             val filteredOrders = orders.filter { order ->
-                order.status.equals(selectedStatus, ignoreCase = true)
+                // CHANGED : added "selectedStatus == null ||"
+                // No status (opened from the drawer "Orders") = show ALL orders.
+                // A status (opened from a dashboard card) = only that status, same as before.
+                selectedStatus == null || order.status.equals(selectedStatus, ignoreCase = true)
             }
 
             orderAdapter.submitList(filteredOrders)
